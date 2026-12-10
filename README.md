@@ -2,7 +2,7 @@
 
 Unofficial PixelOS builds for the Motorola One Vision (kane).
 
-PixelOS is an AOSP-based custom ROM that brings the Pixel look and features, with Google apps included. These builds are based on PixelOS 17 (Android 17) and the LineageOS 24 device sources for kane.
+Based on PixelOS 17 (Android 17) and the LineageOS 24 device sources for kane.
 
 | | |
 |---|---|
@@ -33,7 +33,7 @@ PixelOS is an AOSP-based custom ROM that brings the Pixel look and features, wit
 
 - Boot, SELinux Enforcing, encryption
 - RIL: calls, SMS, mobile data
-- VoLTE (HD calls) and Wi-Fi calling, tested on Vivo (Brazil)
+- VoLTE (HD calls), tested on Vivo (Brazil)
 - Wi-Fi (including WPA3 networks), hotspot (WPA2/WPA3), Bluetooth
 - Camera (rear, front, flash), video recording
 - Fingerprint
@@ -46,25 +46,10 @@ PixelOS is an AOSP-based custom ROM that brings the Pixel look and features, wit
 ## Known issues
 
 - Play Integrity: only `MEETS_BASIC_INTEGRITY` passes (DEVICE and STRONG fail, as expected with an unlocked bootloader).
-- Right after turning Wi-Fi off, a call may fall back to 3G until IMS re-registers over LTE (about a minute).
+- Wi-Fi calling fails since 17.0-20261210, and while it is on VoLTE fails too. Turn Wi-Fi calling off in the SIM settings and VoLTE works.
 - Hotspot in WPA3-only mode: clients cannot connect. Use the default WPA2/WPA3 mode.
 
 Please report other issues with logs.
-
-## Backup (Seedvault)
-
-Starting with the December 2026 builds, Seedvault is included and set as the
-default backup transport (after a clean install).
-After you sign in to a Google account, Google Play Services replaces the
-**Settings → System → Backup** entry with Google One, so that entry no longer
-opens Seedvault. Open Seedvault in one of these ways:
-
-- With an activity launcher app (e.g. *Activity Launcher*): Settings →
-  `com.android.settings.backup.UserBackupSettingsActivity`
-- Over adb: `adb shell am start -n com.android.settings/.backup.UserBackupSettingsActivity`
-
-Only one backup transport is active at a time. To switch back to Google backup:
-`adb shell bmgr transport com.google.android.gms/.backup.BackupTransportService`
 
 ## Installation
 
@@ -99,11 +84,11 @@ From a previous build of this ROM: Recovery > **Apply update > Apply from ADB** 
 
 ## Sources
 
-- Device tree: [luizpaulo2005/android_device_motorola_kane](https://github.com/luizpaulo2005/android_device_motorola_kane/tree/lineage-24.0)
-- Common tree: [luizpaulo2005/android_device_motorola_exynos9610-common](https://github.com/luizpaulo2005/android_device_motorola_exynos9610-common/tree/lineage-24.0)
+- Device tree: [luizpaulo2005/android_device_motorola_kane](https://github.com/luizpaulo2005/android_device_motorola_kane/tree/seventeen)
+- Common tree: [luizpaulo2005/android_device_motorola_exynos9610-common](https://github.com/luizpaulo2005/android_device_motorola_exynos9610-common/tree/seventeen)
 - Kernel: [LineageOS/android_kernel_motorola_exynos9610](https://github.com/LineageOS/android_kernel_motorola_exynos9610/tree/lineage-24.0)
-- Motorola hardware: [luizpaulo2005/android_hardware_motorola](https://github.com/luizpaulo2005/android_hardware_motorola/tree/lineage-24.0)
-- Local manifest: [luizpaulo2005/local_manifests_kane](https://github.com/luizpaulo2005/local_manifests_kane)
+- Motorola hardware: [luizpaulo2005/android_hardware_motorola](https://github.com/luizpaulo2005/android_hardware_motorola/tree/seventeen)
+- Local manifest: [kane.xml](kane.xml)
 - PixelOS: [PixelOS-AOSP](https://github.com/PixelOS-AOSP)
 
 ## Credits
